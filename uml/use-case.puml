@@ -1,0 +1,29 @@
+@startuml use-case
+left to right direction
+skinparam shadowing false
+
+actor "Кадровый\nадминистратор" as HR
+actor "Руководитель\nпроекта" as PM
+actor "Учебный\nотдел" as EDU
+
+rectangle "Университетская информационная система" {
+  usecase "Сформировать структуру университета\n(факультеты и кафедры)" as UC1
+  usecase "Зарегистрировать сотрудника" as UC2
+  usecase "Назначить декана факультета" as UC3
+  usecase "Прикрепить научного сотрудника\nк кафедре" as UC4
+  usecase "Вовлечь научного сотрудника в проект" as UC5
+  usecase "Зарегистрировать участие\n(учёт часов)" as UC6
+  usecase "Назначить преподавателя на курс" as UC7
+  usecase "Сформировать отчёт об университете" as UC8
+}
+
+HR --> UC1
+HR --> UC2
+HR --> UC3
+HR --> UC4
+HR --> UC8
+PM --> UC5
+EDU --> UC7
+
+UC5 ..> UC6 : <<include>>
+@enduml

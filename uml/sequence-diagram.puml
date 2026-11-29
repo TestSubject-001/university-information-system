@@ -1,0 +1,21 @@
+@startuml sequence-diagram
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Руководитель\nпроекта" as PM
+participant "ra : ResearchAssociate" as RA
+participant "p : Project" as P
+participant "part : Participation" as PT
+
+PM -> RA : participate(p, hours)
+activate RA
+create PT
+RA -> PT : <<create>> Participation(ra, p, hours)
+RA -> P : addParticipation(part)
+activate P
+note right of P : Project.addParticipation():\nпроверка условия [status == Активен]
+P --> RA : участие зарегистрировано
+deactivate P
+RA --> PM : part
+deactivate RA
+@enduml

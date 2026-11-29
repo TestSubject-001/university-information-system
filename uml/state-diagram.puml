@@ -1,0 +1,14 @@
+@startuml state-diagram
+skinparam shadowing false
+hide empty description
+
+state "Планируется" as Planned
+state "Активен" as Active
+state "Завершён" as Completed
+
+[*] --> Planned : new Project(name, start, end)
+Planned --> Active : start()
+Active --> Active : addParticipation() [status == Активен]
+Active --> Completed : complete()
+Completed --> [*]
+@enduml

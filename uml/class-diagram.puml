@@ -1,0 +1,73 @@
+@startuml class-diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+abstract class Employee {
+  + {static} counter : int
+  + ssNo : int
+  + name : String
+  + email : String
+  + {static} getCounter() : int
+}
+
+class ResearchAssociate {
+  + fieldOfStudy : String
+  + attachToInstitute(institute : Institute)
+  + participate(project : Project, hours : int) : Participation
+}
+
+class Lecturer {
+  + teachCourse(course : Course)
+}
+
+class Faculty {
+  + name : String
+  + setDean(dean : Employee)
+  + addInstitute(institute : Institute)
+}
+
+class Institute {
+  + name : String
+  + address : String
+  ~ addStaff(associate : ResearchAssociate)
+}
+
+class Course {
+  + id : int
+  + name : String
+  + hours : float
+  ~ setLecturer(lecturer : Lecturer)
+}
+
+class Project {
+  + name : String
+  + start : LocalDate
+  + end : LocalDate
+  + status : Status
+  + start()
+  + complete()
+  + addParticipation(participation : Participation)
+  + getTotalHours() : int
+}
+
+enum Status {
+  PLANNED
+  ACTIVE
+  COMPLETED
+}
+
+class Participation {
+  + hours : int
+}
+
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+
+Employee "1" --> "0..1" Faculty : декан
+Faculty "1" *-- "1..*" Institute
+Institute "1" o-- "1..*" ResearchAssociate
+Lecturer "1..*" --> "0..1" Course : teaches
+ResearchAssociate "1" --> "0..*" Participation : участия
+Project "1" --> "0..*" Participation : участники
+Project ..> Status
+@enduml
